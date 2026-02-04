@@ -5,3 +5,5 @@ logs/
 out/
 __pycache__/
 *.log
+dist_Version*.zip
+dist/*.zip
