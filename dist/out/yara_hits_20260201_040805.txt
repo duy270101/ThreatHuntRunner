@@ -1,0 +1,104 @@
+invalid_trailer_structure C:\Users\Dell\Downloads\1740365214_1399_Nhan_vien_trien_khai_phan_mem_Doan_Manh_Duy_Doan_Manh_Duy_CVHay_vn.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\12\Doan-Manh-Duy-IT-ERP-English.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\12\Doan-Manh-Duy-IT-ERP-English.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\15\Doan-Manh-Duy-IT-ERP-English.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\15\Doan-Manh-Duy-IT-ERP-English.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\15\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\15\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\12\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\12\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\1K25THH_00240698.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\1K25THH_00240698.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\1K25THH_00241179.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\1K25THH_00241179.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\3. Dinh kem 2. KTA.KTAT.MTCV.10. Ky su CNTT.doc
+vmdetect C:\Users\Dell\Downloads\1. Bao_cao_dao_tao_thu_viec_CNTT_PhamMem_DMDuy.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\1. Bao_cao_dao_tao_thu_viec_CNTT_PhamMem_DMDuy.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\30+Day+study+Plan.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\30+Day+study+Plan.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\3. Dinh kem 2. KTA.KTAT.MTCV.10. Ky su CNTT Rev 27.05.doc
+Big_Numbers1 C:\Users\Dell\Downloads\133867507164250942.jpg
+Big_Numbers1 C:\Users\Dell\Downloads\46 (1).jpg
+Big_Numbers1 C:\Users\Dell\Downloads\46.jpg
+Big_Numbers1 C:\Users\Dell\Downloads\6. 139 Tieu chi danh gia truong thanh so DBI.pdf
+multiple_versions C:\Users\Dell\Downloads\6. 139 Tieu chi danh gia truong thanh so DBI.pdf
+vmdetect C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf
+multiple_versions C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\8. KTA.KTAT.KS.B4.07-01- KS CNTT-CĐS.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\2f3562f323ed97b3cefc2.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\2f3562f323ed97b3cefc2.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\17-TB-KTA-trang.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\17-TB-KTA-trang.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf
+Big_Numbers2 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf
+Big_Numbers4 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf
+Big_Numbers5 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf
+SEH_Init C:\Users\Dell\Downloads\7z2501-x64.exe
+escalate_priv C:\Users\Dell\Downloads\7z2501-x64.exe
+win_registry C:\Users\Dell\Downloads\7z2501-x64.exe
+win_token C:\Users\Dell\Downloads\7z2501-x64.exe
+win_files_operation C:\Users\Dell\Downloads\7z2501-x64.exe
+CRC32_poly_Constant C:\Users\Dell\Downloads\7z2501-x64.exe
+IsPE32 C:\Users\Dell\Downloads\7z2501-x64.exe
+IsWindowsGUI C:\Users\Dell\Downloads\7z2501-x64.exe
+IsPacked C:\Users\Dell\Downloads\7z2501-x64.exe
+HasOverlay C:\Users\Dell\Downloads\7z2501-x64.exe
+HasRichSignature C:\Users\Dell\Downloads\7z2501-x64.exe
+Microsoft_Visual_Cpp_v60 C:\Users\Dell\Downloads\7z2501-x64.exe
+Microsoft_Visual_Cpp_v50v60_MFC_additional C:\Users\Dell\Downloads\7z2501-x64.exe
+Microsoft_Visual_Cpp_50 C:\Users\Dell\Downloads\7z2501-x64.exe
+Microsoft_Visual_Cpp_v50v60_MFC C:\Users\Dell\Downloads\7z2501-x64.exe
+Microsoft_Visual_Cpp C:\Users\Dell\Downloads\7z2501-x64.exe
+Big_Numbers1 C:\Users\Dell\Downloads\02.2025. Bao cao giao ban Cong ty- Cong viec P.KTAT.pptx
+Big_Numbers1 C:\Users\Dell\Downloads\4. BaoCaoGiamDoc_TuVan_CDS_PVGASD_PPT_11.pptx
+Big_Numbers1 C:\Users\Dell\Downloads\4. BaoCaoGiamDoc_TuVan_CDS_PVGASD_PPT.pptx
+Big_Numbers0 C:\Users\Dell\Downloads\BC STOP Quý IV.2024.doc
+Big_Numbers1 C:\Users\Dell\Downloads\C25TKH0281430.xml
+Big_Numbers1 C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf
+multiple_versions C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf
+multiple_versions C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\C25TAN-[Chưa có]-SHMM8GAITF7-MT.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\Bao_cao_Tich_hop_Zalo_voi_He_thong_Van_phong_so.pptx
+Big_Numbers5 C:\Users\Dell\Downloads\Chi phi dau tu P.A 1 (2 module).pdf
+Big_Numbers5 C:\Users\Dell\Downloads\Chi phi dau tu P.A 2 (4 module).pdf
+Big_Numbers1 C:\Users\Dell\Downloads\CompTIA Security+ ce certificate (1).pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\CompTIA Security+ ce certificate (1).pdf
+Big_Numbers1 C:\Users\Dell\Downloads\CompTIA Security+ ce certificate.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\CompTIA Security+ ce certificate.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\CamScanner 01-04-2025 09.54.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\Basic config Fortigate.pptx
+possible_includes_base64_packed_functions C:\Users\Dell\Downloads\Basic config Fortigate.pptx
+Big_Numbers1 C:\Users\Dell\Downloads\CompTIA+Security++(SY0-701)+Exam+Objectives.pdf
+multiple_versions C:\Users\Dell\Downloads\CompTIA+Security++(SY0-701)+Exam+Objectives.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\4. Bao cáo công việc 06.2025.pptx
+possible_includes_base64_packed_functions C:\Users\Dell\Downloads\Báo cáo đào tạo thử việc CNTT.docx
+Big_Numbers1 C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5) (1).pdf
+multiple_versions C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5) (1).pdf
+Big_Numbers1 C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5).pdf
+multiple_versions C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5).pdf
+Big_Numbers1 C:\Users\Dell\Downloads\DAY-LA-FILE-MAU-PDF.pdf
+multiple_versions C:\Users\Dell\Downloads\DAY-LA-FILE-MAU-PDF.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\dao tạo_ks_cntt.pdf
+possible_includes_base64_packed_functions C:\Users\Dell\Downloads\DBI - CỔNG THÔNG TIN ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP_files\common.js.tải xuống
+possible_includes_base64_packed_functions C:\Users\Dell\Downloads\DBI - CỔNG THÔNG TIN ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP_files\bootstrap.min.js.tải xuống
+Big_Numbers1 C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf
+multiple_filtering C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-STAFF .pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-STAFF .pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-Staff.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-Staff.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-070725.154710.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-070725.154710.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-SOC Analyst (Tier 1) .pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-SOC Analyst (Tier 1) .pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-030725.154547.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-030725.154547.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-Triển khai hệ thống.pdf
+invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-Triển khai hệ thống.pdf
+invalid_trailer_structure C:\Users\Dell\Downloads\Bằng đại học_Đoàn Mạnh Duy_1.pdf
+vmdetect C:\Users\Dell\Downloads\CompTIA-SY0-701 2- Question 500.pdf
+Big_Numbers1 C:\Users\Dell\Downloads\CompTIA-SY0-701 2- Question 500.pdf

@@ -1,0 +1,19 @@
+# vào trong thư mục ThreatHuntRunner rồi thực hiện lệnh
+# --skip-yara là bỏ qua ko quét yara
+# Câu lệnh mẫu (quét folder, ko quét đc file)
+    .\dist\ThreatHuntRunner.exe --evtx-dir "C:\Users\Victim\Desktop\Logs" --skip-yara
+
+# vào máy khách tạo folder trống rồi bắn log qua folder vừa tạo rồi mới chạy.
+    mkdir C:\Temp\evtx
+    wevtutil epl Security C:\Temp\evtx\Security.evtx
+    wevtutil epl System C:\Temp\evtx\System.evtx
+    wevtutil epl Application C:\Temp\evtx\Application.evtx
+# ===>>>> Câu lệnh chạy
+    .\dist\ThreatHuntRunner.exe --evtx-dir "C:\Temp\evtx" --skip-yara
+
+    .\dist\ThreatHuntRunner.exe --evtx-dir raw\evtx --skip-yara
+
+# Câu lệnh chạy cả yara rule và hayabusa rule
+.\dist\ThreatHuntRunner.exe `
+--evtx-dir "E:\sec+\ThreatHuntRunner\raw\evtx" `
+--yara-targets "C:\Users\Dell\Downloads"

@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>YARA Scan Report</title>
+<style>
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    margin:0; padding:24px; background:#0b0f14; color:#e6edf3;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .h1 { font-size: 22px; font-weight: 800; }
+  .meta { color:#9aa4b2; font-size:12px; }
+  .cards { display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin:14px 0 18px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:12px; }
+  .card-title { color:#9aa4b2; font-size:12px; }
+  .card-value { font-size:22px; font-weight:900; margin-top:6px; }
+  .panel { background:#0f172a; border:1px solid #1f2937; border-radius:12px; padding:14px; margin-bottom:14px; }
+  .panel h2 { margin:0 0 10px; font-size:14px; color:#cbd5e1; }
+  .tbl { width:100%; border-collapse:collapse; font-size:12px; }
+  .tbl th, .tbl td { border-bottom:1px solid #1f2937; padding:8px; vertical-align:top; }
+  .tbl th { text-align:left; color:#cbd5e1; font-weight:800; }
+  .num { text-align:right; white-space:nowrap; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .muted { color:#9aa4b2; }
+  details.rule { background:#0b1220; border:1px solid #1f2937; border-radius:12px; padding:10px 12px; margin-bottom:10px; }
+  details > summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .rule-left { display:flex; align-items:center; gap:10px; }
+  .rule-name { font-weight:900; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid #334155; font-size:11px; font-weight:900; }
+  .badge.high { background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); }
+  .badge.medium { background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.35); }
+  .badge.low { background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.35); }
+  .table-wrap { overflow-x:auto; margin-top:10px; }
+  .pre { background:#0b1220; border:1px solid #1f2937; border-radius:10px; padding:10px; overflow:auto; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="h1">YARA Scan Report</div>
+    <div class="meta">Generated: 2026-02-01 04:09:15 • Total hits: 104</div>
+  </div>
+
+  <div class="cards">
+        <div class="card">
+          <div class="card-title">Total hits</div>
+          <div class="card-value">104</div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">High (heuristic)</div>
+          <div class="card-value">0</div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">Medium (heuristic)</div>
+          <div class="card-value">3</div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">Low (heuristic)</div>
+          <div class="card-value">101</div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">Unique rules</div>
+          <div class="card-value">27</div>
+        </div>
+        </div>
+
+  <div class="panel">
+    <h2>Top Rules</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Rule</th><th class="num">Hits</th><th>Risk (heuristic)</th></tr></thead>
+        <tbody>
+          <tr><td class='mono'>Big_Numbers1</td><td class='num'>31</td><td>LOW</td></tr><tr><td class='mono'>invalid_trailer_structure</td><td class='num'>25</td><td>LOW</td></tr><tr><td class='mono'>invalid_xref_numbers</td><td class='num'>10</td><td>LOW</td></tr><tr><td class='mono'>multiple_versions</td><td class='num'>8</td><td>LOW</td></tr><tr><td class='mono'>possible_includes_base64_packed_functions</td><td class='num'>4</td><td>LOW</td></tr><tr><td class='mono'>vmdetect</td><td class='num'>3</td><td>MEDIUM</td></tr><tr><td class='mono'>Big_Numbers5</td><td class='num'>3</td><td>LOW</td></tr><tr><td class='mono'>Big_Numbers2</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>Big_Numbers4</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>SEH_Init</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>escalate_priv</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>win_registry</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>win_token</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>win_files_operation</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>CRC32_poly_Constant</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>IsPE32</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>IsWindowsGUI</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>IsPacked</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>HasOverlay</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>HasRichSignature</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>Microsoft_Visual_Cpp_v60</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>Microsoft_Visual_Cpp_v50v60_MFC_additional</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>Microsoft_Visual_Cpp_50</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>Microsoft_Visual_Cpp_v50v60_MFC</td><td class='num'>1</td><td>LOW</td></tr><tr><td class='mono'>Microsoft_Visual_Cpp</td><td class='num'>1</td><td>LOW</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Top Directories</h2>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Directory</th><th class="num">Hits</th></tr></thead>
+        <tbody>
+          <tr><td class='mono'>.</td><td class='num'>49</td></tr><tr><td class='mono'>C:\Users\Dell\Downloads</td><td class='num'>47</td></tr><tr><td class='mono'>C:\Users\Dell\Downloads\12</td><td class='num'>4</td></tr><tr><td class='mono'>C:\Users\Dell\Downloads\15</td><td class='num'>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  
+        <div class="panel">
+          <h2>YARA Errors / Warnings (truncated)</h2>
+          <pre class="pre">error scanning C:\Users\Dell\Downloads\Docs\Bo co CNTT_HoangPQ.docx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Demo-20250509T073304Z-1-001.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? n chuy?n ??i s? - B?n t?ng quan.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\cuoc_hop.m4a: scanning timed out
+error scanning C:\Users\Dell\Downloads\CompTIA Security+-20250822T103410Z-1-001.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\cuoc_hop - Copy (mp3cut.net).m4a: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? n chuy?n ??i s?.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docs\298-QD-KTA quy ?inh trang thi?t b? v?n phng.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\BRAVO V2_2025May20_B10_KhiThapAp.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\47-Q?-KTA QUY ??NH V? TH? T?C  CH?NG T? THANH TON T?I CNG TY CPPP KH TH?P P DKVN.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docs\Bo co k?t qu? th?c hi?n domain controller.docx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Basic Config Sonicwall.pptx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Basic Config Palo Alto.pptx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Brochuse Ph?n m?m Bravo 10 (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Brochuse Ph?n m?m Bravo 10.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\AD12-Win2012-DC-212-e240.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\AD12-Win7-64b-Client-164-e240a.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Dinh_Phuoc_Qui.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\5.2023.VP.Quy ?i?nh co?ng ta?c va?n thu? (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Doan_Manh_Duy.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\DC-1.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Demo-20250509T030436Z-1-001.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docs\xnvt1.jpg: scanning timed out
+error scanning C:\Users\Dell\Downloads\B?ng ??i h?c _?on M?nh Duy.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\47-Q?-KTA QUY ??NH V? TH? T?C  CH?NG T? THANH TON T?I CNG TY CPPP KH TH?P P DKVN (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Blue team handbook.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\463-QD-KTA-H??ng d?n th?c hi?n m?t s? ch? ?? chnh sch ??i v?i CBCNV.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? n chuy?n ??i s? (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docker Desktop Installer.exe: scanning timed out
+error scanning C:\Users\Dell\Downloads\1. Cv Bao cao ra soat phan mem quan ly hien huu (trinh lai)_Signed.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\cuoc_hop - Copy (mp3cut.net) (1).m4a: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? n chuy?n ??i s? - B?n t?ng quan (1).pdf: scanning timed out</pre>
+          <div class="muted">Tip: Đây là stderr. Một số rule lỗi/timeout là bình thường với rule packs lớn.</div>
+        </div>
+        
+
+  <div class="panel">
+    <h2>Details (grouped by rule)</h2>
+    
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">vmdetect</span> <span class="badge medium">MEDIUM</span>
+            </div>
+            <span class="muted">3 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">Bao_cao_dao_tao_thu_viec_CNTT_PhamMem_DMDuy.pdf</td>
+                <td class="mono muted">vmdetect C:\Users\Dell\Downloads\1. Bao_cao_dao_tao_thu_viec_CNTT_PhamMem_DMDuy.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf</td>
+                <td class="mono muted">vmdetect C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">500.pdf</td>
+                <td class="mono muted">vmdetect C:\Users\Dell\Downloads\CompTIA-SY0-701 2- Question 500.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Big_Numbers1</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">31 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\1K25THH_00240698.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\1K25THH_00240698.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">C:\Users\Dell\Downloads\1K25THH_00241179.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\1K25THH_00241179.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">CNTT.doc</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\3. Dinh kem 2. KTA.KTAT.MTCV.10. Ky su CNTT.doc</td>
+              </tr>
+            
+              <tr>
+                <td class="num">4</td>
+                <td class="mono">C:\Users\Dell\Downloads\30+Day+study+Plan.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\30+Day+study+Plan.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">5</td>
+                <td class="mono">27.05.doc</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\3. Dinh kem 2. KTA.KTAT.MTCV.10. Ky su CNTT Rev 27.05.doc</td>
+              </tr>
+            
+              <tr>
+                <td class="num">6</td>
+                <td class="mono">C:\Users\Dell\Downloads\133867507164250942.jpg</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\133867507164250942.jpg</td>
+              </tr>
+            
+              <tr>
+                <td class="num">7</td>
+                <td class="mono">(1).jpg</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\46 (1).jpg</td>
+              </tr>
+            
+              <tr>
+                <td class="num">8</td>
+                <td class="mono">C:\Users\Dell\Downloads\46.jpg</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\46.jpg</td>
+              </tr>
+            
+              <tr>
+                <td class="num">9</td>
+                <td class="mono">DBI.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\6. 139 Tieu chi danh gia truong thanh so DBI.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">10</td>
+                <td class="mono">C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">11</td>
+                <td class="mono">C:\Users\Dell\Downloads\2f3562f323ed97b3cefc2.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\2f3562f323ed97b3cefc2.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">12</td>
+                <td class="mono">C:\Users\Dell\Downloads\17-TB-KTA-trang.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\17-TB-KTA-trang.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">13</td>
+                <td class="mono">Trien_khai_giai_phap_van_phong_so.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">14</td>
+                <td class="mono">P.KTAT.pptx</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\02.2025. Bao cao giao ban Cong ty- Cong viec P.KTAT.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">15</td>
+                <td class="mono">BaoCaoGiamDoc_TuVan_CDS_PVGASD_PPT_11.pptx</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\4. BaoCaoGiamDoc_TuVan_CDS_PVGASD_PPT_11.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">16</td>
+                <td class="mono">BaoCaoGiamDoc_TuVan_CDS_PVGASD_PPT.pptx</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\4. BaoCaoGiamDoc_TuVan_CDS_PVGASD_PPT.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">17</td>
+                <td class="mono">C:\Users\Dell\Downloads\C25TKH0281430.xml</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\C25TKH0281430.xml</td>
+              </tr>
+            
+              <tr>
+                <td class="num">18</td>
+                <td class="mono">MISA.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">19</td>
+                <td class="mono">MISA.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">20</td>
+                <td class="mono">có]-SHMM8GAITF7-MT.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\C25TAN-[Chưa có]-SHMM8GAITF7-MT.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">21</td>
+                <td class="mono">C:\Users\Dell\Downloads\Bao_cao_Tich_hop_Zalo_voi_He_thong_Van_phong_so.pptx</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\Bao_cao_Tich_hop_Zalo_voi_He_thong_Van_phong_so.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">22</td>
+                <td class="mono">(1).pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\CompTIA Security+ ce certificate (1).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">23</td>
+                <td class="mono">certificate.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\CompTIA Security+ ce certificate.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">24</td>
+                <td class="mono">Fortigate.pptx</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\Basic config Fortigate.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">25</td>
+                <td class="mono">C:\Users\Dell\Downloads\CompTIA+Security++(SY0-701)+Exam+Objectives.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\CompTIA+Security++(SY0-701)+Exam+Objectives.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">26</td>
+                <td class="mono">06.2025.pptx</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\4. Bao cáo công việc 06.2025.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">27</td>
+                <td class="mono">(1).pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5) (1).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">28</td>
+                <td class="mono">NAM(5).pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">29</td>
+                <td class="mono">C:\Users\Dell\Downloads\DAY-LA-FILE-MAU-PDF.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\DAY-LA-FILE-MAU-PDF.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">30</td>
+                <td class="mono">C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">31</td>
+                <td class="mono">500.pdf</td>
+                <td class="mono muted">Big_Numbers1 C:\Users\Dell\Downloads\CompTIA-SY0-701 2- Question 500.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">invalid_trailer_structure</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">25 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\1740365214_1399_Nhan_vien_trien_khai_phan_mem_Doan_Manh_Duy_Doan_Manh_Duy_CVHay_vn.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\1740365214_1399_Nhan_vien_trien_khai_phan_mem_Doan_Manh_Duy_Doan_Manh_Duy_CVHay_vn.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">C:\Users\Dell\Downloads\12\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\12\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">C:\Users\Dell\Downloads\15\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\15\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">4</td>
+                <td class="mono">C:\Users\Dell\Downloads\15\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\15\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">5</td>
+                <td class="mono">C:\Users\Dell\Downloads\12\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\12\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">6</td>
+                <td class="mono">C:\Users\Dell\Downloads\1K25THH_00240698.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\1K25THH_00240698.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">7</td>
+                <td class="mono">C:\Users\Dell\Downloads\1K25THH_00241179.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\1K25THH_00241179.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">8</td>
+                <td class="mono">Bao_cao_dao_tao_thu_viec_CNTT_PhamMem_DMDuy.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\1. Bao_cao_dao_tao_thu_viec_CNTT_PhamMem_DMDuy.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">9</td>
+                <td class="mono">C:\Users\Dell\Downloads\30+Day+study+Plan.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\30+Day+study+Plan.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">10</td>
+                <td class="mono">CNTT-CĐS.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\8. KTA.KTAT.KS.B4.07-01- KS CNTT-CĐS.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">11</td>
+                <td class="mono">C:\Users\Dell\Downloads\2f3562f323ed97b3cefc2.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\2f3562f323ed97b3cefc2.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">12</td>
+                <td class="mono">C:\Users\Dell\Downloads\17-TB-KTA-trang.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\17-TB-KTA-trang.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">13</td>
+                <td class="mono">Trien_khai_giai_phap_van_phong_so.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">14</td>
+                <td class="mono">(1).pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\CompTIA Security+ ce certificate (1).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">15</td>
+                <td class="mono">certificate.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\CompTIA Security+ ce certificate.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">16</td>
+                <td class="mono">09.54.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\CamScanner 01-04-2025 09.54.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">17</td>
+                <td class="mono">tạo_ks_cntt.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\dao tạo_ks_cntt.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">18</td>
+                <td class="mono">C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">19</td>
+                <td class="mono">.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-STAFF .pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">20</td>
+                <td class="mono">C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-Staff.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-Staff.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">21</td>
+                <td class="mono">C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-070725.154710.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-070725.154710.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">22</td>
+                <td class="mono">.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-SOC Analyst (Tier 1) .pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">23</td>
+                <td class="mono">C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-030725.154547.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-030725.154547.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">24</td>
+                <td class="mono">thống.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Doan-Manh-Duy-Triển khai hệ thống.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">25</td>
+                <td class="mono">Duy_1.pdf</td>
+                <td class="mono muted">invalid_trailer_structure C:\Users\Dell\Downloads\Bằng đại học_Đoàn Mạnh Duy_1.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">invalid_xref_numbers</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">10 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\12\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\12\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">C:\Users\Dell\Downloads\15\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\15\Doan-Manh-Duy-IT-ERP-English.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">C:\Users\Dell\Downloads\15\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\15\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">4</td>
+                <td class="mono">C:\Users\Dell\Downloads\12\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\12\Đoàn-Mạnh-Duy-IT-ERP-Tiếng-Việt.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">5</td>
+                <td class="mono">.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-STAFF .pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">6</td>
+                <td class="mono">C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-Staff.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-IT-Staff.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">7</td>
+                <td class="mono">C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-070725.154710.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-070725.154710.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">8</td>
+                <td class="mono">.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-SOC Analyst (Tier 1) .pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">9</td>
+                <td class="mono">C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-030725.154547.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-TopCV.vn-030725.154547.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">10</td>
+                <td class="mono">thống.pdf</td>
+                <td class="mono muted">invalid_xref_numbers C:\Users\Dell\Downloads\Doan-Manh-Duy-Triển khai hệ thống.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">multiple_versions</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">8 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">DBI.pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\6. 139 Tieu chi danh gia truong thanh so DBI.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\2.2-so-tay-tham-khao-nhanh-ung-pho-su-co-atttm.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">MISA.pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">4</td>
+                <td class="mono">MISA.pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\An Toàn Bảo Mật MISA.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">5</td>
+                <td class="mono">C:\Users\Dell\Downloads\CompTIA+Security++(SY0-701)+Exam+Objectives.pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\CompTIA+Security++(SY0-701)+Exam+Objectives.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">6</td>
+                <td class="mono">(1).pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5) (1).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">7</td>
+                <td class="mono">NAM(5).pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM(5).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">8</td>
+                <td class="mono">C:\Users\Dell\Downloads\DAY-LA-FILE-MAU-PDF.pdf</td>
+                <td class="mono muted">multiple_versions C:\Users\Dell\Downloads\DAY-LA-FILE-MAU-PDF.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">possible_includes_base64_packed_functions</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">4 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">Fortigate.pptx</td>
+                <td class="mono muted">possible_includes_base64_packed_functions C:\Users\Dell\Downloads\Basic config Fortigate.pptx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">CNTT.docx</td>
+                <td class="mono muted">possible_includes_base64_packed_functions C:\Users\Dell\Downloads\Báo cáo đào tạo thử việc CNTT.docx</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">xuống</td>
+                <td class="mono muted">possible_includes_base64_packed_functions C:\Users\Dell\Downloads\DBI - CỔNG THÔNG TIN ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP_files\common.js.tải xuống</td>
+              </tr>
+            
+              <tr>
+                <td class="num">4</td>
+                <td class="mono">xuống</td>
+                <td class="mono muted">possible_includes_base64_packed_functions C:\Users\Dell\Downloads\DBI - CỔNG THÔNG TIN ĐÁNH GIÁ MỨC ĐỘ CHUYỂN ĐỔI SỐ DOANH NGHIỆP_files\bootstrap.min.js.tải xuống</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Big_Numbers5</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">3 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">Trien_khai_giai_phap_van_phong_so.pdf</td>
+                <td class="mono muted">Big_Numbers5 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">2</td>
+                <td class="mono">module).pdf</td>
+                <td class="mono muted">Big_Numbers5 C:\Users\Dell\Downloads\Chi phi dau tu P.A 1 (2 module).pdf</td>
+              </tr>
+            
+              <tr>
+                <td class="num">3</td>
+                <td class="mono">module).pdf</td>
+                <td class="mono muted">Big_Numbers5 C:\Users\Dell\Downloads\Chi phi dau tu P.A 2 (4 module).pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Big_Numbers0</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">IV.2024.doc</td>
+                <td class="mono muted">Big_Numbers0 C:\Users\Dell\Downloads\BC STOP Quý IV.2024.doc</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Big_Numbers2</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">Trien_khai_giai_phap_van_phong_so.pdf</td>
+                <td class="mono muted">Big_Numbers2 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Big_Numbers4</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">Trien_khai_giai_phap_van_phong_so.pdf</td>
+                <td class="mono muted">Big_Numbers4 C:\Users\Dell\Downloads\3. SOW- Trien_khai_giai_phap_van_phong_so.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">CRC32_poly_Constant</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">CRC32_poly_Constant C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">escalate_priv</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">escalate_priv C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">HasOverlay</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">HasOverlay C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">HasRichSignature</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">HasRichSignature C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">IsPacked</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">IsPacked C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">IsPE32</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">IsPE32 C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">IsWindowsGUI</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">IsWindowsGUI C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Microsoft_Visual_Cpp</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">Microsoft_Visual_Cpp C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Microsoft_Visual_Cpp_50</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">Microsoft_Visual_Cpp_50 C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Microsoft_Visual_Cpp_v50v60_MFC</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">Microsoft_Visual_Cpp_v50v60_MFC C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Microsoft_Visual_Cpp_v50v60_MFC_additional</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">Microsoft_Visual_Cpp_v50v60_MFC_additional C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">Microsoft_Visual_Cpp_v60</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">Microsoft_Visual_Cpp_v60 C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">multiple_filtering</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf</td>
+                <td class="mono muted">multiple_filtering C:\Users\Dell\Downloads\De_Xuat_Trien_Khai_Van_Phong_So.pdf</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">SEH_Init</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">SEH_Init C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">win_files_operation</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">win_files_operation C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">win_registry</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">win_registry C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+        <details class="rule" open>
+          <summary>
+            <div class="rule-left">
+              <span class="rule-name">win_token</span> <span class="badge low">LOW</span>
+            </div>
+            <span class="muted">1 hits</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>#</th><th>File path</th><th>Raw</th></tr>
+              </thead>
+              <tbody>
+                
+              <tr>
+                <td class="num">1</td>
+                <td class="mono">C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+                <td class="mono muted">win_token C:\Users\Dell\Downloads\7z2501-x64.exe</td>
+              </tr>
+            
+              </tbody>
+            </table>
+          </div>
+        </details>
+        
+  </div>
+
+  <div class="meta">Note: Risk label là heuristic để ưu tiên triage, không phải kết luận malware.</div>
+</div>
+</body>
+</html>

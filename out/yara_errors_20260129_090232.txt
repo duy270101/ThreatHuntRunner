@@ -1,0 +1,1 @@
+error scanning C:\Windows\Temp\wctDEAF.tmp: scanning timed out

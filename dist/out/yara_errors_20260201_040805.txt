@@ -1,0 +1,32 @@
+error scanning C:\Users\Dell\Downloads\Docs\Báo cáo CNTT_HoangPQ.docx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Demo-20250509T073304Z-1-001.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? án chuy?n ??i s? - B?n t?ng quan.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\cuoc_hop.m4a: scanning timed out
+error scanning C:\Users\Dell\Downloads\CompTIA Security+-20250822T103410Z-1-001.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\cuoc_hop - Copy (mp3cut.net).m4a: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? án chuy?n ??i s?.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docs\298-QD-KTA quy ?inh trang thi?t b? v?n phòng.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\BRAVO V2_2025May20_B10_KhiThapAp.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\47-Q?-KTA QUY ??NH V? TH? T?C  CH?NG T? THANH TOÁN T?I CÔNG TY CPPP KHÍ TH?P ÁP DKVN.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docs\Báo cáo k?t qu? th?c hi?n domain controller.docx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Basic Config Sonicwall.pptx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Basic Config Palo Alto.pptx: scanning timed out
+error scanning C:\Users\Dell\Downloads\Brochuse Ph?n m?m Bravo 10 (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Brochuse Ph?n m?m Bravo 10.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\AD12-Win2012-DC-212-e240.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\AD12-Win7-64b-Client-164-e240a.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Dinh_Phuoc_Qui.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\5.2023.VP.Quy ?i?nh co?ng ta?c va?n thu? (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Doan_Manh_Duy.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\DC-1.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Demo-20250509T030436Z-1-001.zip: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docs\xnvt1.jpg: scanning timed out
+error scanning C:\Users\Dell\Downloads\B?ng ??i h?c _?oàn M?nh Duy.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\47-Q?-KTA QUY ??NH V? TH? T?C  CH?NG T? THANH TOÁN T?I CÔNG TY CPPP KHÍ TH?P ÁP DKVN (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Blue team handbook.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\463-QD-KTA-H??ng d?n th?c hi?n m?t s? ch? ?? chính sách ??i v?i CBCNV.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? án chuy?n ??i s? (1).pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\Docker Desktop Installer.exe: scanning timed out
+error scanning C:\Users\Dell\Downloads\1. Cv Bao cao ra soat phan mem quan ly hien huu (trinh lai)_Signed.pdf: scanning timed out
+error scanning C:\Users\Dell\Downloads\cuoc_hop - Copy (mp3cut.net) (1).m4a: scanning timed out
+error scanning C:\Users\Dell\Downloads\Base.vn x PV GAS D  ?? án chuy?n ??i s? - B?n t?ng quan (1).pdf: scanning timed out

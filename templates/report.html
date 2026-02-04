@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>ThreatHunt Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    .box { border: 1px solid #ddd; padding: 12px; margin: 12px 0; }
+    code { background: #f6f6f6; padding: 2px 4px; }
+  </style>
+</head>
+<body>
+  <h1>ThreatHunt Report</h1>
+  <div class="box">
+    <b>Host:</b> {{hostname}}<br/>
+    <b>Time:</b> {{stamp}}<br/>
+  </div>
+
+  <h2>EVTX Export</h2>
+  <div class="box">
+    <b>Exported:</b> {{evtx.exported|length}}<br/>
+    <b>Failed:</b> {{evtx.failed|length}}<br/>
+  </div>
+
+  <h2>Detections</h2>
+  <div class="box">
+    <b>Hayabusa events:</b> {{hayabusa_count}}<br/>
+    <b>YARA hits:</b> {{yara_count}}<br/>
+  </div>
+
+  <h3>Top YARA hits (first 50)</h3>
+  <div class="box">
+    <ul>
+      {% for x in yara_top %}
+        <li><code>{{x.rule}}</code> — {{x.path}}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <p><i>Note:</i> Full outputs are in <code>raw/</code> and <code>out/</code> inside the case zip.</p>
+</body>
+</html>
